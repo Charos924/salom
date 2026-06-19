@@ -1,0 +1,107 @@
+import { useEffect, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+
+export default function App() {
+  const [phase, setPhase] = useState<"emoji" | "text" | "both">("emoji");
+
+  useEffect(() => {
+    const t1 = setTimeout(() => setPhase("both"), 1400);
+    return () => clearTimeout(t1);
+  }, []);
+<style>
+  .welcome-bg {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at 50% 40%, hsl(270 60% 15%), hsl(240 30% 6%) 70%);
+  position: relative;
+  overflow: hidden;
+}
+
+.emoji-wrap {
+  width: 140px; height: 140px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(circle at 40% 35%, hsl(270 80% 30%), hsl(250 60% 15%));
+  box-shadow: 0 0 60px hsl(270 80% 50% / 0.45), 0 0 120px hsl(270 80% 50% / 0.2);
+}
+
+.emoji { font-size: 4rem; }
+
+.welcome-name {
+  font-size: 1.3rem; font-weight: 600;
+  letter-spacing: 0.25em; text-transform: uppercase;
+  color: hsl(270 80% 75%);
+}
+
+.welcome-title {
+  font-size: clamp(2rem, 6vw, 3.5rem); font-weight: 800;
+  background: linear-gradient(135deg, hsl(50 100% 75%), hsl(300 80% 75%), hsl(200 90% 75%));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+
+.welcome-sub { font-size: 1.1rem; color: hsl(220 20% 65%); }
+</style>
+  return (
+    <div className="welcome-bg">
+      <div className="welcome-center">
+        <AnimatePresence>
+          <motion.div
+            key="emoji"
+            className="emoji-wrap"
+            initial={{ scale: 0, opacity: 0, rotate: -30 }}
+            animate={{ scale: 1, opacity: 1, rotate: 0 }}
+            transition={{ type: "spring", stiffness: 260, damping: 18 }}
+          >
+            <span className="emoji">🌟</span>
+          </motion.div>
+        </AnimatePresence>
+
+        <AnimatePresence>
+          {phase === "both" && (
+            <motion.div
+              key="text"
+              className="welcome-text-wrap"
+              initial={{ opacity: 0, y: 40 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, ease: "easeOut" }}
+            >
+              <p className="welcome-name">Charos</p>
+              <h1 className="welcome-title">Saytga xush kelibsiz!</h1>
+              <p className="welcome-sub">Biz sizni kutayotgan edik ✨</p>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+
+      <div className="particles">
+        {Array.from({ length: 18 }).map((_, i) => (
+          <motion.div
+            key={i}
+            className="particle"
+            initial={{ opacity: 0, y: 0, x: 0, scale: 0 }}
+            animate={{
+              opacity: [0, 1, 0],
+              y: [0, -(80 + Math.random() * 120)],
+              x: [(Math.random() - 0.5) * 160],
+              scale: [0, 1, 0.5],
+            }}
+            transition={{
+              delay: 0.3 + i * 0.12,
+              duration: 2.2,
+              ease: "easeOut",
+              repeat: Infinity,
+              repeatDelay: 1.8 + Math.random() * 2,
+            }}
+            style={{
+              left: ${10 + Math.random() * 80}%,
+              bottom: "10%",
+              background: hsl(${(i * 27) % 360}, 85%, 65%),
+            }}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
